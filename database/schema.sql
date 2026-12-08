@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS groovemusic
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE groovemusic;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS guitars (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  brand VARCHAR(100) NOT NULL,
+  model VARCHAR(100) NOT NULL,
+  year SMALLINT,
+  price DECIMAL(10,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  status ENUM('available', 'out_of_stock') NOT NULL DEFAULT 'available'
+);
+
